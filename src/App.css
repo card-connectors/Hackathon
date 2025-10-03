@@ -1,0 +1,16 @@
+/* App.css */
+
+/* Apply global reset and font */
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', 'Poppins', Arial, sans-serif;
+}
+
+
+/* Optional: smoother look */
+body {
+  background-color: #f9fafb; /* light gray background */
+  color: #111827; /* professional dark gray text */
+  line-height: 1.5;
+}
+
