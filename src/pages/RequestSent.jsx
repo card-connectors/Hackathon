@@ -1,4 +1,4 @@
-import RequestDetails from "../components/RequestDetails";
+import RequestSentDetails from "../components/RequestSentDetails";
 import RequestSentHeader from "../components/RequestSentHeader";
 
 
@@ -10,7 +10,7 @@ const RequestSent = ()=>{
         
 
         <RequestSentHeader/>
-        <RequestDetails/>
+        <RequestSentDetails/>
 
         
         </>

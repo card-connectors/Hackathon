@@ -111,7 +111,7 @@ const Footer = () => {
                 </svg>
                 <div>
                   <div className="text-sm text-gray-500">Email</div>
-                  <a href="mailto:support@mrg.com" className="text-gray-700 hover:text-blue-600 transition-colors duration-200">support@mrg.com</a>
+                  <a href="mailto:support@gmail.com" className="text-gray-700 hover:text-blue-600 transition-colors duration-200">support@gmail.com</a>
                 </div>
               </div>
               
@@ -131,7 +131,7 @@ const Footer = () => {
         {/* Bottom Row */}
         <div className="border-t border-gray-300 pt-8 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <div className="text-gray-600 text-sm">
-            © 2025 MRG. All rights reserved.
+            © 2025 CreDate. All rights reserved.
           </div>
           <div className="flex space-x-4">
             <a href="https://facebook.com" aria-label="Facebook" className="text-gray-500 hover:text-blue-600 transition-colors duration-200">

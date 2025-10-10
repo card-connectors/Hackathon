@@ -1,5 +1,6 @@
+import Logo from '../assets/navlogo.png'; 
 import React, { useState, useRef, useEffect } from "react";
-import { Link } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 const NavBar = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
@@ -7,6 +8,9 @@ const NavBar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchSuggestions, setSearchSuggestions] = useState([]);
+
+
+const Navigate = useNavigate();
 
   const notificationsRef = useRef(null);
   const profileRef = useRef(null);
@@ -93,34 +97,9 @@ const NavBar = () => {
       {/* Left Section - Logo + Location */}
       <div className="flex items-center gap-8 flex-1">
         <div className="flex items-center gap-3 text-black font-bold text-xl no-underline transition-opacity hover:opacity-80">
-          <div className="w-8 h-8 flex items-center justify-center">
-            <svg
-              width="28"
-              height="28"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M12 2L2 7L12 12L22 7L12 2Z"
-                stroke="currentColor"
-                strokeWidth="2"
-              />
-              <path
-                d="M2 17L12 22L22 17"
-                stroke="currentColor"
-                strokeWidth="2"
-              />
-              <path
-                d="M2 12L12 17L22 12"
-                stroke="currentColor"
-                strokeWidth="2"
-              />
-            </svg>
-          </div>
-          <span>Credate</span>
+                  <img src={Logo} alt="Logo Image" width="125px"/>
         </div>
-        
+
 
         <div className="hidden md:flex items-center gap-2 px-4 py-2 rounded-full cursor-pointer transition-colors text-sm font-medium border border-gray-300 hover:bg-gray-50 hover:border-black">
           <svg
@@ -182,6 +161,27 @@ const NavBar = () => {
 
       {/* Right Section - Icons + Mobile Menu */}
       <div className="flex items-center gap-4 flex-1 justify-end">
+        {/* Home */}
+
+        <Link
+          to="/"
+          className="w-11 h-11 flex items-center justify-center border-none bg-transparent rounded-full cursor-pointer transition-all relative text-black hover:bg-gray-100 hover:scale-105"
+        >
+          <svg
+            className="text-black"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M12 3.25L3 10.25V20a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1V10.25L12 3.25z"
+              fill="currentColor"
+            />
+          </svg>
+        </Link>
+
         {/* Notifications */}
         <div className="relative" ref={notificationsRef}>
           <button
@@ -272,10 +272,12 @@ const NavBar = () => {
               <div>
                 {!isLoggedIn ? (
                   <div className="px-4 py-4 space-y-2">
-                    <button className="w-full px-4 py-2 text-left text-white bg-black hover:bg-gray-800 rounded">
+                    <button className="w-full px-4 py-2 text-left text-white bg-black hover:bg-gray-800 rounded cursor-pointer"
+                      onClick={() => Navigate("/login")}>
                       Sign In
                     </button>
-                    <button className="w-full px-4 py-2 text-left text-black hover:bg-gray-100 rounded">
+                    <button className="w-full px-4 py-2 text-left text-black hover:bg-gray-100 rounded"
+                    onClick={() => Navigate("/register")}>
                       Sign Up
                     </button>
                   </div>
@@ -340,23 +342,20 @@ const NavBar = () => {
                   <Link to="/request-sent" className="w-full px-6 py-3 text-left hover:bg-gray-100" onClick={() => setMobileMenuOpen(false)}>
                     Request Sent
                   </Link>
-                  <Link className="w-full px-6 py-3 text-left hover:bg-gray-100" onClick={() => setMobileMenuOpen(false)}>
+                  <Link to="/request-received" className="w-full px-6 py-3 text-left hover:bg-gray-100" onClick={() => setMobileMenuOpen(false)}>
                     Request Received
                   </Link>
-                  <Link className="w-full px-6 py-3 text-left hover:bg-gray-100" onClick={() => setMobileMenuOpen(false)}>
-                    Ongoing Deal
+                  <Link to="/history" className="w-full px-6 py-3 text-left hover:bg-gray-100" onClick={() => setMobileMenuOpen(false)}>
+                    Past Deals
                   </Link>
-                  <Link className="w-full px-6 py-3 text-left hover:bg-gray-100" onClick={() => setMobileMenuOpen(false)}>
-                    Ratings & Reviews
-                  </Link>
-                  <Link className="w-full px-6 py-3 text-left hover:bg-gray-100" onClick={() => setMobileMenuOpen(false)}>
+                  <Link to="messages" className="w-full px-6 py-3 text-left hover:bg-gray-100" onClick={() => setMobileMenuOpen(false)}>
                     Messages
                   </Link>
                   <div className="mt-auto flex flex-col border-t border-gray-300">
-                    <Link className="w-full px-6 py-3 text-left hover:bg-gray-100" onClick={() => setMobileMenuOpen(false)}>
+                    <Link to="/settings" className="w-full px-6 py-3 text-left hover:bg-gray-100" onClick={() => setMobileMenuOpen(false)}>
                       Settings
                     </Link>
-                    <Link className="w-full px-6 py-3 text-left hover:bg-gray-100" onClick={() => setMobileMenuOpen(false)}>
+                    <Link to="/help-and-support" className="w-full px-6 py-3 text-left hover:bg-gray-100" onClick={() => setMobileMenuOpen(false)}>
                       Help & Support
                     </Link>
                   </div>

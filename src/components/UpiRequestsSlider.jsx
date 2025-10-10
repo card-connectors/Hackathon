@@ -4,11 +4,11 @@ const upiRequests = [
   {
     id: 1,
     name: "Rahul Prasad",
-    location: " Bus Terminus, KK Nagar",
+    location: "Bus Terminus, KK Nagar",
     rating: 4.8,
     photo: "../../public/profile/card_user1.jpg",
     amountRange: "₹1,000 – ₹5,000",
-    availability: "Available for next 1 hour"
+    availability: "Available for next 1 hour",
   },
   {
     id: 2,
@@ -17,7 +17,7 @@ const upiRequests = [
     rating: 5.0,
     photo: "../../public/profile/card_user2.jpg",
     amountRange: "₹2,000 – ₹6,000",
-    availability: "Available for 30 minutes"
+    availability: "Available for 30 minutes",
   },
   {
     id: 3,
@@ -26,7 +26,7 @@ const upiRequests = [
     rating: 4.6,
     photo: "../../public/profile/card_user3.jpg",
     amountRange: "₹5,000 – ₹10,000",
-    availability: "Leaving soon"
+    availability: "Leaving soon",
   },
   {
     id: 4,
@@ -35,7 +35,7 @@ const upiRequests = [
     rating: 4.9,
     photo: "../../public/profile/card_user4.jpg",
     amountRange: "₹3,000 – ₹7,000",
-    availability: "Available for next 45 minutes"
+    availability: "Available for next 45 minutes",
   },
   {
     id: 5,
@@ -44,16 +44,16 @@ const upiRequests = [
     rating: 4.7,
     photo: "../../public/profile/card_user5.jpg",
     amountRange: "₹2,500 – ₹8,000",
-    availability: "Available for next 2 hours"
+    availability: "Available for next 2 hours",
   },
   {
     id: 6,
-    name: "Saranya devi",
-    location: " Bus Terminus, KK Nagar",
+    name: "Saranya Devi",
+    location: "Bus Terminus, KK Nagar",
     rating: 4.9,
     photo: "../../public/profile/card_user6.jpg",
     amountRange: "₹1,500 – ₹5,500",
-    availability: "Available for 1 hour"
+    availability: "Available for 1 hour",
   },
   {
     id: 7,
@@ -62,7 +62,7 @@ const upiRequests = [
     rating: 4.6,
     photo: "../../public/profile/card_user7.jpg",
     amountRange: "₹3,000 – ₹6,500",
-    availability: "Leaving soon"
+    availability: "Leaving soon",
   },
   {
     id: 8,
@@ -71,20 +71,21 @@ const upiRequests = [
     rating: 4.8,
     photo: "../../public/profile/card_user8.jpg",
     amountRange: "₹2,000 – ₹5,000",
-    availability: "Available for next 1 hour"
-  }
+    availability: "Available for next 1 hour",
+  },
 ];
 
 const UpiRequestsSlider = () => {
   const scrollRef = useRef(null);
   const [modalUser, setModalUser] = useState(null);
+  const [showThankYou, setShowThankYou] = useState(false);
 
   const scroll = (direction) => {
     if (scrollRef.current) {
-      const scrollAmount = 320; // Tailwind card width + gap
+      const scrollAmount = 320;
       scrollRef.current.scrollBy({
         left: direction === "left" ? -scrollAmount : scrollAmount,
-        behavior: "smooth"
+        behavior: "smooth",
       });
     }
   };
@@ -92,27 +93,37 @@ const UpiRequestsSlider = () => {
   const openModal = (user) => setModalUser(user);
   const closeModal = () => setModalUser(null);
 
+  const handleSendRequest = () => {
+    // Close the user modal
+    closeModal();
+
+    // Show thank you message
+    setShowThankYou(true);
+
+    // Auto-close the thank-you modal after 3 seconds
+    setTimeout(() => setShowThankYou(false), 3000);
+  };
+
   return (
     <section className="py-5 bg-gray-50 relative" id="upitocash">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-teal-500 to-teal-600 bg-clip-text text-transparent mb-3">
             Find Cash Providers Near You
           </h1>
           <p className="text-gray-600 text-lg">
-            Connect with users ready to give you cash in exchange for a quick UPI payment.
+            Connect with users ready to give you cash in exchange for a quick
+            UPI payment.
           </p>
         </div>
 
         {/* Scrollable Cards Container */}
         <div className="relative">
-          {/* Cards */}
           <div
             ref={scrollRef}
             className="flex gap-5 overflow-x-auto scrollbar-hide scroll-smooth py-4 px-2"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {upiRequests.map((req) => (
               <div
@@ -127,16 +138,22 @@ const UpiRequestsSlider = () => {
                     className="w-14 h-14 rounded-full mr-4 border-2 border-gray-200 object-cover"
                   />
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-800">{req.name}</h3>
+                    <h3 className="text-lg font-semibold text-gray-800">
+                      {req.name}
+                    </h3>
                     <p className="text-sm text-gray-600 mt-1">{req.location}</p>
-                    <p className="text-sm text-amber-500 font-medium">⭐ {req.rating}</p>
+                    <p className="text-sm text-amber-500 font-medium">
+                      ⭐ {req.rating}
+                    </p>
                   </div>
                 </div>
 
                 {/* Amount Range */}
                 <div className="bg-blue-50 border border-dashed border-teal-400 rounded-xl p-4 text-center mb-4">
                   <p className="text-xs text-gray-600 mb-1">Exchange Limit</p>
-                  <p className="text-xl font-bold text-teal-500">{req.amountRange}</p>
+                  <p className="text-xl font-bold text-teal-500">
+                    {req.amountRange}
+                  </p>
                 </div>
 
                 {/* Availability */}
@@ -172,11 +189,10 @@ const UpiRequestsSlider = () => {
         </div>
       </div>
 
-      {/* Modal */}
+      {/* Request Modal */}
       {modalUser && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl p-8 w-full max-w-md relative animate-scale-in">
-            {/* Close Button */}
             <button
               onClick={closeModal}
               className="absolute top-4 right-4 text-4xl text-gray-500 hover:text-gray-700 transition-colors duration-200"
@@ -184,19 +200,23 @@ const UpiRequestsSlider = () => {
               ×
             </button>
 
-            {/* Profile Section */}
             <div className="text-center mb-6">
               <img
                 src={modalUser.photo}
                 alt={modalUser.name}
                 className="w-20 h-20 rounded-full mx-auto mb-3 border-4 border-gray-100"
               />
-              <h3 className="text-xl font-semibold text-gray-800 mb-1">{modalUser.name}</h3>
-              <p className="text-sm text-gray-600 mb-2">{modalUser.location}</p>
-              <p className="text-sm font-medium text-amber-500">{modalUser.amountRange}</p>
+              <h3 className="text-xl font-semibold text-gray-800 mb-1">
+                {modalUser.name}
+              </h3>
+              <p className="text-sm text-gray-600 mb-2">
+                {modalUser.location}
+              </p>
+              <p className="text-sm font-medium text-amber-500">
+                {modalUser.amountRange}
+              </p>
             </div>
 
-            {/* Form */}
             <div className="space-y-4">
               <input
                 type="text"
@@ -208,10 +228,27 @@ const UpiRequestsSlider = () => {
                 rows="3"
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none resize-none transition-all duration-200 bg-gray-50"
               ></textarea>
-              <button className="w-full bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white py-3 rounded-lg font-semibold text-base transition-all duration-300 transform hover:scale-[1.02] shadow-md">
+              <button
+                onClick={handleSendRequest}
+                className="w-full bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white py-3 rounded-lg font-semibold text-base transition-all duration-300 transform hover:scale-[1.02] shadow-md"
+              >
                 Send Request
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* ✅ Thank You Modal */}
+      {showThankYou && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-white/90 rounded-2xl p-8 w-full max-w-sm text-center animate-fade-in">
+            <h3 className="text-2xl font-semibold text-teal-600 mb-3">
+              Thank you for your request!
+            </h3>
+            <p className="text-gray-600">
+              The cash holder has been notified and will connect with you shortly.
+            </p>
           </div>
         </div>
       )}
